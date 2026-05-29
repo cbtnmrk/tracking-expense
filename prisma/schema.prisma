@@ -1,0 +1,110 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  name          String
+  households    HouseholdMember[]
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model Household {
+  id            String    @id @default(cuid())
+  name          String
+  members       HouseholdMember[]
+  incomeSources IncomeSource[]
+  expenses      Expense[]
+  categories    Category[]
+  periods       Period[]
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model HouseholdMember {
+  id           String    @id @default(cuid())
+  household    Household @relation(fields: [householdId], references: [id])
+  householdId  String
+  user         User      @relation(fields: [userId], references: [id])
+  userId       String
+  role         String    // "owner", "member"
+  createdAt    DateTime  @default(now())
+}
+
+model Period {
+  id            String    @id @default(cuid())
+  household     Household @relation(fields: [householdId], references: [id])
+  householdId   String
+  startDate     DateTime
+  endDate       DateTime
+  totalIncome   Decimal   @db.Decimal(10, 2)
+  totalExpenses Decimal   @db.Decimal(10, 2)
+  balance       Decimal   @db.Decimal(10, 2)
+  incomeSources IncomeSource[]
+  expenses      Expense[]
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@index([householdId, startDate])
+}
+
+model IncomeSource {
+  id           String    @id @default(cuid())
+  household    Household @relation(fields: [householdId], references: [id])
+  householdId  String
+  period       Period    @relation(fields: [periodId], references: [id])
+  periodId     String
+  source       String    // "Mark Salary", "Shena Salary", "Business"
+  amount       Decimal   @db.Decimal(10, 2)
+  date         DateTime
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model Category {
+  id            String    @id @default(cuid())
+  household     Household @relation(fields: [householdId], references: [id])
+  householdId   String
+  name          String
+  icon          String?
+  color         String?
+  isRecurring   Boolean   @default(false)
+  defaultAmount Decimal?  @db.Decimal(10, 2)
+  expenses      Expense[]
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@unique([householdId, name])
+}
+
+model Expense {
+  id           String    @id @default(cuid())
+  household    Household @relation(fields: [householdId], references: [id])
+  householdId  String
+  period       Period    @relation(fields: [periodId], references: [id])
+  periodId     String
+  category     Category  @relation(fields: [categoryId], references: [id])
+  categoryId   String
+  description  String
+  amount       Decimal   @db.Decimal(10, 2)
+  date         DateTime
+  paidBy       String?   // "Mark", "Shena", "Shared"
+  isRecurring  Boolean   @default(false)
+  notes        String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@index([householdId, date])
+  @@index([categoryId])
+  @@index([periodId])
+}
