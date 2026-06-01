@@ -1,13 +1,15 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import { PeriodSelector } from "@/components/dashboard/PeriodSelector";
 import { CategoryBreakdown } from "@/components/dashboard/CategoryBreakdown";
 import { PeriodComparison } from "@/components/dashboard/PeriodComparison";
+import { PeriodExpenses } from "@/components/dashboard/PeriodExpenses";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { formatCurrency, formatDate } from "@/lib/utils";
+import { formatCurrency } from "@/lib/utils";
+import { getPeriodForDate, type PeriodDates } from "@/lib/periodUtils";
 
 interface Period {
     id: string
@@ -25,15 +27,26 @@ interface Period {
 
 export default function Home() {
     const router = useRouter()
+    const [selectedPeriodId, setSelectedPeriodId] = useState<string | null>(null)
+    const [selectedPeriodDates, setSelectedPeriodDates] = useState<PeriodDates | null>(null)
     const [currentPeriod, setCurrentPeriod] = useState<Period | null>(null)
     const [loading, setLoading] = useState(true)
     const [analytics, setAnalytics] = useState<any>(null)
     const [comparison, setComparison] = useState<any>(null)
 
+    // Initial load - fetch current period
     useEffect(() => {
         fetchCurrentPeriod()
-        fetchComparison()
     }, [])
+
+    // When period changes, fetch all related data
+    useEffect(() => {
+        if (selectedPeriodId) {
+            fetchPeriodData(selectedPeriodId)
+            fetchAnalytics(selectedPeriodId)
+            fetchComparison(selectedPeriodId)
+        }
+    }, [selectedPeriodId])
 
     const fetchCurrentPeriod = async () => {
         try {
@@ -41,9 +54,12 @@ export default function Home() {
             if (response.ok) {
                 const data = await response.json()
                 setCurrentPeriod(data)
-                // Fetch analytics for this period
+                // Set as selected period with dates
                 if (data?.id) {
-                    fetchAnalytics(data.id)
+                    setSelectedPeriodId(data.id)
+                    // Use getPeriodForDate to get the proper period dates and label
+                    const periodDates = getPeriodForDate(new Date(data.startDate))
+                    setSelectedPeriodDates(periodDates)
                 }
             } else {
                 // If no current period exists, user might need to create one
@@ -53,6 +69,18 @@ export default function Home() {
             console.error('Error fetching current period:', error)
         } finally {
             setLoading(false)
+        }
+    }
+
+    const fetchPeriodData = async (periodId: string) => {
+        try {
+            const response = await fetch(`/api/periods/${periodId}`)
+            if (response.ok) {
+                const data = await response.json()
+                setCurrentPeriod(data)
+            }
+        } catch (error) {
+            console.error('Error fetching period data:', error)
         }
     }
 
@@ -68,9 +96,9 @@ export default function Home() {
         }
     }
 
-    const fetchComparison = async () => {
+    const fetchComparison = async (periodId: string) => {
         try {
-            const response = await fetch('/api/analytics/comparison')
+            const response = await fetch(`/api/analytics/comparison?periodId=${periodId}`)
             if (response.ok) {
                 const data = await response.json()
                 setComparison(data)
@@ -79,6 +107,20 @@ export default function Home() {
             console.error('Error fetching comparison:', error)
         }
     }
+
+    const handlePeriodChange = useCallback((periodId: string | null, periodDates: PeriodDates) => {
+        if (periodId) {
+            setSelectedPeriodId(periodId)
+            setSelectedPeriodDates(periodDates)
+        } else {
+            // Period not found in database, but still update the label
+            setSelectedPeriodId(null)
+            setSelectedPeriodDates(periodDates)
+            setCurrentPeriod(null)
+            setAnalytics(null)
+            setComparison(null)
+        }
+    }, [])
 
     const totalIncome = currentPeriod
         ? currentPeriod.income.reduce((sum, item) => sum + Number(item.amount), 0)
@@ -90,7 +132,7 @@ export default function Home() {
 
     const balance = totalIncome - totalExpenses
 
-    const recentExpenses = currentPeriod?.expenses.slice(0, 5) || []
+    const periodLabel = selectedPeriodDates?.label || 'Select a period'
 
     if (loading) {
         return (
@@ -126,8 +168,8 @@ export default function Home() {
                         <div className="lg:col-span-2">
                             <Card>
                                 <CardHeader>
-                                    <CardTitle>Current Period Balance</CardTitle>
-                                    <CardDescription>Your financial overview for this period</CardDescription>
+                                    <CardTitle>Period Balance</CardTitle>
+                                    <CardDescription>{periodLabel}</CardDescription>
                                 </CardHeader>
                                 <CardContent className="space-y-4">
                                     <div className="flex justify-between items-center">
@@ -154,7 +196,7 @@ export default function Home() {
                             </Card>
                         </div>
                         <div>
-                            <PeriodSelector />
+                            <PeriodSelector onPeriodChange={handlePeriodChange} />
                         </div>
                     </div>
 
@@ -189,51 +231,10 @@ export default function Home() {
                             </CardContent>
                         </Card>
 
-                        <Card>
-                            <CardHeader>
-                                <CardTitle>Recent Expenses</CardTitle>
-                                <CardDescription>Your latest transactions</CardDescription>
-                            </CardHeader>
-                            <CardContent>
-                                {recentExpenses.length === 0 ? (
-                                    <p className="text-sm text-muted-foreground text-center py-8">
-                                        No expenses yet. Add your first expense to get started.
-                                    </p>
-                                ) : (
-                                    <div className="space-y-3">
-                                        {recentExpenses.map((expense) => (
-                                            <div key={expense.id} className="flex items-center justify-between">
-                                                <div className="flex items-center gap-2">
-                                                    <div
-                                                        className="w-8 h-8 rounded-full flex items-center justify-center text-sm"
-                                                        style={{ backgroundColor: expense.category.color + '20' }}
-                                                    >
-                                                        {expense.category.icon || '💰'}
-                                                    </div>
-                                                    <div>
-                                                        <p className="text-sm font-medium">{expense.description}</p>
-                                                        <p className="text-xs text-muted-foreground">
-                                                            {expense.category.name} • {formatDate(new Date(expense.date))}
-                                                        </p>
-                                                    </div>
-                                                </div>
-                                                <p className="text-sm font-semibold text-red-600">
-                                                    {formatCurrency(Number(expense.amount))}
-                                                </p>
-                                            </div>
-                                        ))}
-                                        <Button
-                                            variant="link"
-                                            className="w-full mt-4"
-                                            size="sm"
-                                            onClick={() => router.push('/expenses')}
-                                        >
-                                            View all expenses →
-                                        </Button>
-                                    </div>
-                                )}
-                            </CardContent>
-                        </Card>
+                        <PeriodExpenses
+                            periodId={selectedPeriodId}
+                            periodLabel={periodLabel}
+                        />
                     </div>
 
                     {/* Analytics Section */}

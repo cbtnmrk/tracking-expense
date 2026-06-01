@@ -2,32 +2,67 @@ import { NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { getCurrentPeriod, getPreviousPeriod } from '@/lib/periodUtils';
 
-export async function GET() {
+export async function GET(request: Request) {
     try {
-        // Get current and previous period dates
-        const currentPeriodDates = getCurrentPeriod();
-        const previousPeriodDates = getPreviousPeriod(currentPeriodDates);
+        // Get periodId from query params if provided
+        const { searchParams } = new URL(request.url);
+        const periodId = searchParams.get('periodId');
 
-        // Find or get periods from database
-        const currentPeriod = await db.period.findFirst({
-            where: {
-                startDate: currentPeriodDates.startDate,
-                endDate: currentPeriodDates.endDate,
-            },
-            include: {
-                income: true,
-                expenses: {
-                    include: {
-                        category: true,
+        let targetPeriod;
+        let targetPeriodDates;
+
+        if (periodId) {
+            // Use specified period
+            targetPeriod = await db.period.findUnique({
+                where: { id: periodId },
+                include: {
+                    income: true,
+                    expenses: {
+                        include: {
+                            category: true,
+                        },
                     },
                 },
-            },
-        });
+            });
 
+            if (!targetPeriod) {
+                return NextResponse.json(
+                    { error: 'Period not found' },
+                    { status: 404 }
+                );
+            }
+
+            targetPeriodDates = {
+                startDate: targetPeriod.startDate,
+                endDate: targetPeriod.endDate,
+            };
+        } else {
+            // Use current period (backward compatibility)
+            targetPeriodDates = getCurrentPeriod();
+            targetPeriod = await db.period.findFirst({
+                where: {
+                    startDate: { lte: targetPeriodDates.endDate },
+                    endDate: { gte: targetPeriodDates.startDate },
+                },
+                include: {
+                    income: true,
+                    expenses: {
+                        include: {
+                            category: true,
+                        },
+                    },
+                },
+            });
+        }
+
+        // Get previous period dates
+        const previousPeriodDates = getPreviousPeriod(targetPeriodDates);
+
+        // Find previous period from database using date overlap
         const previousPeriod = await db.period.findFirst({
             where: {
-                startDate: previousPeriodDates.startDate,
-                endDate: previousPeriodDates.endDate,
+                startDate: { lte: previousPeriodDates.endDate },
+                endDate: { gte: previousPeriodDates.startDate },
             },
             include: {
                 income: true,
@@ -40,11 +75,11 @@ export async function GET() {
         });
 
         // Calculate current period stats
-        const currentIncome = currentPeriod?.income.reduce(
+        const currentIncome = targetPeriod?.income.reduce(
             (sum, item) => sum + Number(item.amount),
             0
         ) || 0;
-        const currentExpenses = currentPeriod?.expenses.reduce(
+        const currentExpenses = targetPeriod?.expenses.reduce(
             (sum, item) => sum + Number(item.amount),
             0
         ) || 0;
@@ -67,7 +102,7 @@ export async function GET() {
 
         return NextResponse.json({
             current: {
-                period: currentPeriodDates,
+                period: targetPeriodDates,
                 income: currentIncome,
                 expenses: currentExpenses,
                 balance: currentIncome - currentExpenses,
