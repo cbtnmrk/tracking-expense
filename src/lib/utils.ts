@@ -52,3 +52,13 @@ export function formatShortDate(date: Date | string): string {
         day: 'numeric',
     }).format(d)
 }
+
+/**
+ * Format currency (Philippine Peso)
+ */
+export function formatCurrency(amount: number): string {
+    return new Intl.NumberFormat('en-PH', {
+        style: 'currency',
+        currency: 'PHP',
+    }).format(amount)
+}

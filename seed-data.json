@@ -1,0 +1,601 @@
+{
+    "categories": [
+        {
+            "name": "Emergency Fund",
+            "icon": "🆘",
+            "color": "#ef4444"
+        },
+        {
+            "name": "Insurance",
+            "icon": "🛡️",
+            "color": "#3b82f6"
+        },
+        {
+            "name": "Family Support",
+            "icon": "👨‍👩‍👧",
+            "color": "#8b5cf6"
+        },
+        {
+            "name": "House Expenses",
+            "icon": "🏠",
+            "color": "#10b981"
+        },
+        {
+            "name": "Sinking Fund",
+            "icon": "💰",
+            "color": "#f59e0b"
+        },
+        {
+            "name": "Pets",
+            "icon": "🐱",
+            "color": "#ec4899"
+        },
+        {
+            "name": "Credit Cards",
+            "icon": "💳",
+            "color": "#ef4444"
+        },
+        {
+            "name": "Church",
+            "icon": "⛪",
+            "color": "#06b6d4"
+        },
+        {
+            "name": "Personal",
+            "icon": "👤",
+            "color": "#6366f1"
+        },
+        {
+            "name": "St Peter",
+            "icon": "🏛️",
+            "color": "#14b8a6"
+        }
+    ],
+    "periods": [
+        {
+            "period": "January 2026 (5th-19th)",
+            "startDate": "2026-01-05",
+            "endDate": "2026-01-19",
+            "income": [
+                {
+                    "source": "Salary",
+                    "amount": 25800,
+                    "date": "2026-01-05"
+                },
+                {
+                    "source": "Salary",
+                    "amount": 16700,
+                    "date": "2026-01-10"
+                }
+            ],
+            "expenses": [
+                {
+                    "category": "Emergency Fund",
+                    "description": "Emergency Fund",
+                    "amount": 1000,
+                    "date": "2026-01-06"
+                },
+                {
+                    "category": "Insurance",
+                    "description": "insurance mark",
+                    "amount": 4000,
+                    "date": "2026-01-07"
+                },
+                {
+                    "category": "Family Support",
+                    "description": "Mama D",
+                    "amount": 2000,
+                    "date": "2026-01-08"
+                },
+                {
+                    "category": "Family Support",
+                    "description": "day mae",
+                    "amount": 600,
+                    "date": "2026-01-09"
+                },
+                {
+                    "category": "Sinking Fund",
+                    "description": "sinking",
+                    "amount": 500,
+                    "date": "2026-01-12"
+                },
+                {
+                    "category": "Pets",
+                    "description": "Cats",
+                    "amount": 500,
+                    "date": "2026-01-13"
+                },
+                {
+                    "category": "Credit Cards",
+                    "description": "BPI CC",
+                    "amount": 25000,
+                    "date": "2026-01-15"
+                }
+            ]
+        },
+        {
+            "period": "January 2026 (20th-4th)",
+            "startDate": "2026-01-20",
+            "endDate": "2026-02-04",
+            "income": [
+                {
+                    "source": "Salary",
+                    "amount": 12194,
+                    "date": "2026-01-20"
+                },
+                {
+                    "source": "Bonus",
+                    "amount": 12194,
+                    "date": "2026-01-25"
+                }
+            ],
+            "expenses": [
+                {
+                    "category": "Insurance",
+                    "description": "insurace shena",
+                    "amount": 3000,
+                    "date": "2026-01-21"
+                },
+                {
+                    "category": "Family Support",
+                    "description": "Mama D",
+                    "amount": 2000,
+                    "date": "2026-01-22"
+                },
+                {
+                    "category": "Family Support",
+                    "description": "day mae",
+                    "amount": 600,
+                    "date": "2026-01-23"
+                },
+                {
+                    "category": "House Expenses",
+                    "description": "house expenses cc",
+                    "amount": 5000,
+                    "date": "2026-01-24"
+                },
+                {
+                    "category": "House Expenses",
+                    "description": "Yuta data",
+                    "amount": 1500,
+                    "date": "2026-01-25"
+                },
+                {
+                    "category": "Sinking Fund",
+                    "description": "sinking",
+                    "amount": 500,
+                    "date": "2026-01-26"
+                },
+                {
+                    "category": "Personal",
+                    "description": "personal expenses",
+                    "amount": 2000,
+                    "date": "2026-01-27"
+                },
+                {
+                    "category": "St Peter",
+                    "description": "st peter papa j",
+                    "amount": 1000,
+                    "date": "2026-01-28"
+                },
+                {
+                    "category": "Credit Cards",
+                    "description": "UB CC",
+                    "amount": 8730,
+                    "date": "2026-01-30"
+                },
+                {
+                    "category": "Church",
+                    "description": "church",
+                    "amount": 700,
+                    "date": "2026-02-02"
+                }
+            ]
+        },
+        {
+            "period": "February 2026 (5th-19th)",
+            "startDate": "2026-02-05",
+            "endDate": "2026-02-19",
+            "income": [
+                {
+                    "source": "Salary",
+                    "amount": 16700,
+                    "date": "2026-02-05"
+                }
+            ],
+            "expenses": [
+                {
+                    "category": "Emergency Fund",
+                    "description": "Emergency Fund",
+                    "amount": 1000,
+                    "date": "2026-02-06"
+                },
+                {
+                    "category": "Insurance",
+                    "description": "insurance mark",
+                    "amount": 4000,
+                    "date": "2026-02-07"
+                },
+                {
+                    "category": "Family Support",
+                    "description": "Mama D",
+                    "amount": 2000,
+                    "date": "2026-02-08"
+                },
+                {
+                    "category": "Family Support",
+                    "description": "day mae",
+                    "amount": 600,
+                    "date": "2026-02-09"
+                },
+                {
+                    "category": "Sinking Fund",
+                    "description": "sinking",
+                    "amount": 500,
+                    "date": "2026-02-11"
+                },
+                {
+                    "category": "Pets",
+                    "description": "Cats",
+                    "amount": 500,
+                    "date": "2026-02-12"
+                },
+                {
+                    "category": "Credit Cards",
+                    "description": "BPI CC",
+                    "amount": 18600,
+                    "date": "2026-02-14"
+                }
+            ]
+        },
+        {
+            "period": "February 2026 (20th-4th)",
+            "startDate": "2026-02-20",
+            "endDate": "2026-03-04",
+            "income": [
+                {
+                    "source": "Salary",
+                    "amount": 12194,
+                    "date": "2026-02-20"
+                }
+            ],
+            "expenses": [
+                {
+                    "category": "Insurance",
+                    "description": "insurace shena",
+                    "amount": 3000,
+                    "date": "2026-02-21"
+                },
+                {
+                    "category": "Family Support",
+                    "description": "Mama D",
+                    "amount": 2000,
+                    "date": "2026-02-22"
+                },
+                {
+                    "category": "Family Support",
+                    "description": "day mae",
+                    "amount": 600,
+                    "date": "2026-02-23"
+                },
+                {
+                    "category": "House Expenses",
+                    "description": "house expenses cc",
+                    "amount": 5000,
+                    "date": "2026-02-24"
+                },
+                {
+                    "category": "House Expenses",
+                    "description": "Yuta data",
+                    "amount": 1500,
+                    "date": "2026-02-25"
+                },
+                {
+                    "category": "Sinking Fund",
+                    "description": "sinking",
+                    "amount": 500,
+                    "date": "2026-02-26"
+                },
+                {
+                    "category": "Personal",
+                    "description": "personal expenses",
+                    "amount": 2000,
+                    "date": "2026-02-27"
+                },
+                {
+                    "category": "St Peter",
+                    "description": "st peter papa j",
+                    "amount": 1000,
+                    "date": "2026-02-28"
+                },
+                {
+                    "category": "Credit Cards",
+                    "description": "Bpi cc",
+                    "amount": 28154,
+                    "date": "2026-03-02"
+                },
+                {
+                    "category": "Church",
+                    "description": "church",
+                    "amount": 700,
+                    "date": "2026-03-04"
+                }
+            ]
+        },
+        {
+            "period": "March 2026 (5th-19th)",
+            "startDate": "2026-03-05",
+            "endDate": "2026-03-19",
+            "income": [
+                {
+                    "source": "Salary",
+                    "amount": 16700,
+                    "date": "2026-03-05"
+                }
+            ],
+            "expenses": [
+                {
+                    "category": "Emergency Fund",
+                    "description": "Emergency Fund",
+                    "amount": 1000,
+                    "date": "2026-03-06"
+                },
+                {
+                    "category": "Insurance",
+                    "description": "insurance mark",
+                    "amount": 4000,
+                    "date": "2026-03-07"
+                },
+                {
+                    "category": "Family Support",
+                    "description": "Mama D",
+                    "amount": 2000,
+                    "date": "2026-03-08"
+                },
+                {
+                    "category": "Family Support",
+                    "description": "day mae",
+                    "amount": 600,
+                    "date": "2026-03-09"
+                },
+                {
+                    "category": "Sinking Fund",
+                    "description": "sinking",
+                    "amount": 500,
+                    "date": "2026-03-11"
+                },
+                {
+                    "category": "Pets",
+                    "description": "Cats",
+                    "amount": 500,
+                    "date": "2026-03-12"
+                },
+                {
+                    "category": "Credit Cards",
+                    "description": "Rcbc",
+                    "amount": 20195,
+                    "date": "2026-03-15"
+                }
+            ]
+        },
+        {
+            "period": "March 2026 (20th-4th)",
+            "startDate": "2026-03-20",
+            "endDate": "2026-04-04",
+            "income": [
+                {
+                    "source": "Salary",
+                    "amount": 12194,
+                    "date": "2026-03-20"
+                }
+            ],
+            "expenses": [
+                {
+                    "category": "Insurance",
+                    "description": "insurace shena",
+                    "amount": 3000,
+                    "date": "2026-03-21"
+                },
+                {
+                    "category": "Family Support",
+                    "description": "Mama D",
+                    "amount": 1000,
+                    "date": "2026-03-22"
+                },
+                {
+                    "category": "Family Support",
+                    "description": "day mae",
+                    "amount": 600,
+                    "date": "2026-03-23"
+                },
+                {
+                    "category": "House Expenses",
+                    "description": "house expenses cc",
+                    "amount": 5000,
+                    "date": "2026-03-24"
+                },
+                {
+                    "category": "House Expenses",
+                    "description": "Yuta data",
+                    "amount": 1500,
+                    "date": "2026-03-25"
+                },
+                {
+                    "category": "Sinking Fund",
+                    "description": "sinking",
+                    "amount": 500,
+                    "date": "2026-03-26"
+                },
+                {
+                    "category": "Personal",
+                    "description": "personal expenses",
+                    "amount": 2000,
+                    "date": "2026-03-27"
+                },
+                {
+                    "category": "St Peter",
+                    "description": "st peter papa j",
+                    "amount": 1000,
+                    "date": "2026-03-28"
+                },
+                {
+                    "category": "Credit Cards",
+                    "description": "UB CC",
+                    "amount": 30000,
+                    "date": "2026-03-30"
+                },
+                {
+                    "category": "Credit Cards",
+                    "description": "Rcbc",
+                    "amount": 20195,
+                    "date": "2026-04-01"
+                },
+                {
+                    "category": "Church",
+                    "description": "church",
+                    "amount": 700,
+                    "date": "2026-04-03"
+                }
+            ]
+        },
+        {
+            "period": "April 2026 (5th-19th)",
+            "startDate": "2026-04-05",
+            "endDate": "2026-04-19",
+            "income": [
+                {
+                    "source": "Salary",
+                    "amount": 15400,
+                    "date": "2026-04-05"
+                }
+            ],
+            "expenses": [
+                {
+                    "category": "Emergency Fund",
+                    "description": "Emergency Fund",
+                    "amount": 1000,
+                    "date": "2026-04-06"
+                },
+                {
+                    "category": "Insurance",
+                    "description": "insurance mark",
+                    "amount": 4000,
+                    "date": "2026-04-07"
+                }
+            ]
+        },
+        {
+            "period": "April 2026 (20th-4th)",
+            "startDate": "2026-04-20",
+            "endDate": "2026-05-04",
+            "income": [
+                {
+                    "source": "Salary",
+                    "amount": 12194,
+                    "date": "2026-04-20"
+                }
+            ],
+            "expenses": [
+                {
+                    "category": "Insurance",
+                    "description": "insurace shena",
+                    "amount": 3000,
+                    "date": "2026-04-21"
+                },
+                {
+                    "category": "Family Support",
+                    "description": "Mama D",
+                    "amount": 2000,
+                    "date": "2026-04-22"
+                },
+                {
+                    "category": "Family Support",
+                    "description": "day mae",
+                    "amount": 600,
+                    "date": "2026-04-23"
+                },
+                {
+                    "category": "Sinking Fund",
+                    "description": "sinking",
+                    "amount": 500,
+                    "date": "2026-04-26"
+                },
+                {
+                    "category": "Personal",
+                    "description": "personal expenses",
+                    "amount": 1500,
+                    "date": "2026-04-27"
+                }
+            ]
+        },
+        {
+            "period": "May 2026 (5th-19th)",
+            "startDate": "2026-05-05",
+            "endDate": "2026-05-19",
+            "income": [
+                {
+                    "source": "Salary",
+                    "amount": 16700,
+                    "date": "2026-05-05"
+                }
+            ],
+            "expenses": [
+                {
+                    "category": "Emergency Fund",
+                    "description": "Emergency Fund",
+                    "amount": 1000,
+                    "date": "2026-05-06"
+                },
+                {
+                    "category": "Insurance",
+                    "description": "insurance mark",
+                    "amount": 4000,
+                    "date": "2026-05-07"
+                },
+                {
+                    "category": "Family Support",
+                    "description": "Mama D",
+                    "amount": 2000,
+                    "date": "2026-05-08"
+                },
+                {
+                    "category": "Family Support",
+                    "description": "day mae",
+                    "amount": 600,
+                    "date": "2026-05-09"
+                },
+                {
+                    "category": "Sinking Fund",
+                    "description": "sinking",
+                    "amount": 500,
+                    "date": "2026-05-11"
+                },
+                {
+                    "category": "Pets",
+                    "description": "Cats",
+                    "amount": 500,
+                    "date": "2026-05-12"
+                },
+                {
+                    "category": "Credit Cards",
+                    "description": "BPI CC",
+                    "amount": 22000,
+                    "date": "2026-05-15"
+                }
+            ]
+        },
+        {
+            "period": "May 2026 (20th-4th)",
+            "startDate": "2026-05-20",
+            "endDate": "2026-06-04",
+            "income": [
+                {
+                    "source": "Salary",
+                    "amount": 25500,
+                    "date": "2026-05-20"
+                }
+            ],
+            "expenses": []
+        }
+    ]
+}
