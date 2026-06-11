@@ -57,8 +57,8 @@ export function PeriodExpenses({ periodId, periodLabel }: PeriodExpensesProps) {
     return (
         <Card>
             <CardHeader>
-                <CardTitle>Period Expenses</CardTitle>
-                <CardDescription>{periodLabel}</CardDescription>
+                <CardTitle>Expenses</CardTitle>
+                <CardDescription>Expenses for the current period</CardDescription>
             </CardHeader>
             <CardContent>
                 {loading ? (

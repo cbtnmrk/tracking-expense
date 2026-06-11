@@ -49,6 +49,16 @@
             "name": "St Peter",
             "icon": "🏛️",
             "color": "#14b8a6"
+        },
+        {
+            "name": "Food",
+            "icon": "🍽️",
+            "color": "#f97316"
+        },
+        {
+            "name": "Loan",
+            "icon": "🏦",
+            "color": "#64748b"
         }
     ],
     "periods": [
@@ -59,7 +69,7 @@
             "income": [
                 {
                     "source": "Salary",
-                    "amount": 25800,
+                    "amount": 35000,
                     "date": "2026-01-05"
                 },
                 {
@@ -120,11 +130,11 @@
             "income": [
                 {
                     "source": "Salary",
-                    "amount": 12194,
+                    "amount": 35000,
                     "date": "2026-01-20"
                 },
                 {
-                    "source": "Bonus",
+                    "source": "Salary",
                     "amount": 12194,
                     "date": "2026-01-25"
                 }
@@ -199,8 +209,13 @@
             "income": [
                 {
                     "source": "Salary",
-                    "amount": 16700,
+                    "amount": 35000,
                     "date": "2026-02-05"
+                },
+                {
+                    "source": "Salary",
+                    "amount": 16700,
+                    "date": "2026-02-10"
                 }
             ],
             "expenses": [
@@ -255,8 +270,13 @@
             "income": [
                 {
                     "source": "Salary",
-                    "amount": 12194,
+                    "amount": 35000,
                     "date": "2026-02-20"
+                },
+                {
+                    "source": "Salary",
+                    "amount": 12194,
+                    "date": "2026-02-25"
                 }
             ],
             "expenses": [
@@ -329,8 +349,13 @@
             "income": [
                 {
                     "source": "Salary",
-                    "amount": 16700,
+                    "amount": 35000,
                     "date": "2026-03-05"
+                },
+                {
+                    "source": "Salary",
+                    "amount": 16700,
+                    "date": "2026-03-10"
                 }
             ],
             "expenses": [
@@ -385,8 +410,13 @@
             "income": [
                 {
                     "source": "Salary",
-                    "amount": 12194,
+                    "amount": 35000,
                     "date": "2026-03-20"
+                },
+                {
+                    "source": "Salary",
+                    "amount": 12194,
+                    "date": "2026-03-25"
                 }
             ],
             "expenses": [
@@ -465,8 +495,13 @@
             "income": [
                 {
                     "source": "Salary",
-                    "amount": 15400,
+                    "amount": 35000,
                     "date": "2026-04-05"
+                },
+                {
+                    "source": "Salary",
+                    "amount": 15400,
+                    "date": "2026-04-10"
                 }
             ],
             "expenses": [
@@ -491,8 +526,13 @@
             "income": [
                 {
                     "source": "Salary",
-                    "amount": 12194,
+                    "amount": 35000,
                     "date": "2026-04-20"
+                },
+                {
+                    "source": "Salary",
+                    "amount": 12194,
+                    "date": "2026-04-25"
                 }
             ],
             "expenses": [
@@ -535,8 +575,13 @@
             "income": [
                 {
                     "source": "Salary",
-                    "amount": 16700,
+                    "amount": 35000,
                     "date": "2026-05-05"
+                },
+                {
+                    "source": "Salary",
+                    "amount": 16700,
+                    "date": "2026-05-10"
                 }
             ],
             "expenses": [
@@ -593,9 +638,69 @@
                     "source": "Salary",
                     "amount": 25500,
                     "date": "2026-05-20"
+                },
+                {
+                    "source": "Salary",
+                    "amount": 13500,
+                    "date": "2026-05-20"
                 }
             ],
-            "expenses": []
+            "expenses": [
+                {
+                    "category": "Insurance",
+                    "description": "insurance shena",
+                    "amount": 3000,
+                    "date": "2026-05-21"
+                },
+                {
+                    "category": "House Expenses",
+                    "description": "tubig kurente",
+                    "amount": 5000,
+                    "date": "2026-05-22"
+                },
+                {
+                    "category": "Credit Cards",
+                    "description": "bpi cc",
+                    "amount": 13414,
+                    "date": "2026-05-23"
+                },
+                {
+                    "category": "Credit Cards",
+                    "description": "ub cc",
+                    "amount": 16793,
+                    "date": "2026-05-24"
+                },
+                {
+                    "category": "Sinking Fund",
+                    "description": "sinking",
+                    "amount": 500,
+                    "date": "2026-05-25"
+                },
+                {
+                    "category": "St Peter",
+                    "description": "st peter papa",
+                    "amount": 1000,
+                    "date": "2026-05-26"
+                },
+                {
+                    "category": "Food",
+                    "description": "foods",
+                    "amount": 5000,
+                    "date": "2026-05-27"
+                },
+                {
+                    "category": "Church",
+                    "description": "church",
+                    "amount": 1000,
+                    "date": "2026-05-28"
+                },
+                {
+                    "category": "Loan",
+                    "description": "loan mik2",
+                    "amount": 2600,
+                    "date": "2026-05-29"
+                }
+            ]
         }
     ]
 }
